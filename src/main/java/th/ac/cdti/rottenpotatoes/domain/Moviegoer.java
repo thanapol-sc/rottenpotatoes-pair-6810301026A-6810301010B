@@ -2,8 +2,11 @@ package th.ac.cdti.rottenpotatoes.domain;
 
 import java.util.Objects;
 
+/** A person who uses Rotten Potatoes, known by name and email. */
 public record Moviegoer(String name, String email) {
-  public Moviegoer {                        // compact constructor
+
+  /** Rejects a blank name or an email without @. */
+  public Moviegoer {
     Objects.requireNonNull(name, "name");
     Objects.requireNonNull(email, "email");
     if (name.isBlank()) {
