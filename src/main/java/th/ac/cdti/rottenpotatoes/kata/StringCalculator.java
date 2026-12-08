@@ -11,10 +11,10 @@ public final class StringCalculator {
     if (numbers.isEmpty()) {
       return 0;
     }
-    String[] parts = numbers.split(",");
-    if (parts.length == 2) {
-      return Integer.parseInt(parts[0]) + Integer.parseInt(parts[1]);
+    int sum = 0;
+    for (String token : numbers.split(",")) {
+      sum += Integer.parseInt(token);
     }
-    return Integer.parseInt(numbers);
+    return sum;
   }
 }
